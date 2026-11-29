@@ -1,0 +1,71 @@
+# Run `make fight` on a GitHub-hosted runner instead of the entrant's laptop.
+# Ollama, the Otari gateway (Docker) and the referee all run on the same runner, so every request
+# is still served by Ollama on the machine that fights, and the card shows it.
+#
+#   gh workflow run fight.yml -f teams='["team.yml"]' -f seeds='[12345]'
+#   gh workflow run fight.yml -f teams='["experiments/locks-1.5b.yml","experiments/locks-3b.yml"]' -f seeds='[12345,20261120]'
+#   gh run download <run-id> -D results/<run-id>     # one folder per fight: card, log, CSVs, runs/
+name: fight
+
+on:
+  workflow_dispatch:
+    inputs:
+      teams:
+        description: 'Team files as a JSON list'
+        default: '["team.yml"]'
+      seeds:
+        description: 'Seeds as a JSON list'
+        default: '[12345]'
+      rows:
+        description: 'ROWS (scored config is 50)'
+        default: '50'
+
+jobs:
+  fight:
+    strategy:
+      fail-fast: false
+      matrix:
+        team: ${{ fromJSON(inputs.teams) }}
+        seed: ${{ fromJSON(inputs.seeds) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    env:
+      TEAM: ${{ matrix.team }}
+      SEED: ${{ matrix.seed }}
+      ROWS: ${{ inputs.rows }}
+      PRESET: medium
+      # The runner has no GPU. A stock request (qwen2.5:3b, 10 rows) can pass the default 120 s,
+      # and check-card fails a card whose stock team had a failed request.
+      TIMEOUT_SECONDS: '900'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # the card records the last commit that touched fightnight/
+
+      - uses: astral-sh/setup-uv@v6
+
+      - name: Start Ollama
+        run: |
+          curl -fsSL https://ollama.com/install.sh | sh
+          sudo systemctl stop ollama || true
+          # Listen beyond loopback so the Otari container reaches it via host.docker.internal.
+          OLLAMA_HOST=0.0.0.0:11434 nohup ollama serve > ollama.log 2>&1 &
+          timeout 60 bash -c 'until curl -sf localhost:11434/api/version; do sleep 1; done'
+          echo "NAME=$(basename "$TEAM" .yml)-seed$SEED" >> "$GITHUB_ENV"
+
+      - run: make fight
+
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.NAME }}
+          if-no-files-found: ignore
+          path: |
+            fight-card.md
+            fight-card.json
+            fight-log.jsonl
+            data/messy.csv
+            data/golden.csv
+            data/*.clean.csv
+            runs/
+            ollama.log
