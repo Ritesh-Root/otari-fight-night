@@ -1,0 +1,51 @@
+# Diagnostic, not a fight: run single stages through Otari + Ollama on a runner and print the raw
+# model replies (the fight log keeps tokens and seconds, not replies). See experiments/probe.py.
+#
+#   gh workflow run probe.yml -f probes='["experiments/route-3b.yml category_groceries 12345 clean=amount,date,vendor"]'
+#   gh run download <run-id> -D results/<run-id>     # probe.txt holds every request, reply and verdict
+name: probe
+
+on:
+  workflow_dispatch:
+    inputs:
+      probes:
+        description: 'JSON list of argument strings for experiments/probe.py'
+        required: true
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      PROBES: ${{ inputs.probes }}
+      TIMEOUT_SECONDS: '900'
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v6
+
+      - name: Start Ollama
+        run: |
+          curl -fsSL https://ollama.com/install.sh | sh
+          sudo systemctl stop ollama || true
+          OLLAMA_HOST=0.0.0.0:11434 nohup ollama serve > ollama.log 2>&1 &
+          timeout 60 bash -c 'until curl -sf localhost:11434/api/version; do sleep 1; done'
+
+      - run: make up
+
+      - name: Probe
+        run: |
+          echo "$PROBES" | jq -r '.[]' > probes.txt
+          while read -r args; do
+            echo "########## $args" | tee -a probe.txt
+            uv run python experiments/probe.py $args < /dev/null 2>&1 | tee -a probe.txt
+          done < probes.txt
+
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: probe
+          if-no-files-found: ignore
+          path: |
+            probe.txt
+            ollama.log
