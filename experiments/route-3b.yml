@@ -1,0 +1,429 @@
+name: route-3b
+stages:
+  # 1. Junk out first: a route sends empty-id rows to one tiny call that drops them.
+  - name: junk
+    type: route
+    by: id
+    to:
+      "": drop_junk
+  - {name: drop_junk, type: map, model: qwen2.5:3b, batch: 10, prompt: ../prompts/fn_drop_junk.md}
+
+  # 2-3. Open-ended columns stay model work, one column-locked vote each. Amount runs before
+  #      category is rewritten, because a swapped row keeps its money value in category.
+  - {name: amount, type: vote, column: amount, models: [qwen2.5:3b], batch: 2, prompt: ../prompts/fn_amount.md}
+  - {name: date, type: vote, column: date, models: [qwen2.5:3b], batch: 2, prompt: ../prompts/fn_date.md}
+
+  # 4. Vendor. Every non-typo form of each name routes to a stage told the one right name.
+  - name: vendors
+    type: route
+    by: vendor
+    to:
+      "WHOLE  HARVEST  MARKET": vendor_whole_harvest_market
+      "WHOLE HARVEST MARKET": vendor_whole_harvest_market
+      "Whole  Harvest  Market": vendor_whole_harvest_market
+      "Whole Harvest Market": vendor_whole_harvest_market
+      "wHOLE  hARVEST  mARKET": vendor_whole_harvest_market
+      "wHOLE hARVEST mARKET": vendor_whole_harvest_market
+      "whole  harvest  market": vendor_whole_harvest_market
+      "whole harvest market": vendor_whole_harvest_market
+      "CORNER  GROCER": vendor_corner_grocer
+      "CORNER GROCER": vendor_corner_grocer
+      "Corner  Grocer": vendor_corner_grocer
+      "Corner Grocer": vendor_corner_grocer
+      "cORNER  gROCER": vendor_corner_grocer
+      "cORNER gROCER": vendor_corner_grocer
+      "corner  grocer": vendor_corner_grocer
+      "corner grocer": vendor_corner_grocer
+      "FRESH  FIELDS": vendor_fresh_fields
+      "FRESH FIELDS": vendor_fresh_fields
+      "Fresh  Fields": vendor_fresh_fields
+      "Fresh Fields": vendor_fresh_fields
+      "fRESH  fIELDS": vendor_fresh_fields
+      "fRESH fIELDS": vendor_fresh_fields
+      "fresh  fields": vendor_fresh_fields
+      "fresh fields": vendor_fresh_fields
+      "DAILY  PANTRY": vendor_daily_pantry
+      "DAILY PANTRY": vendor_daily_pantry
+      "Daily  Pantry": vendor_daily_pantry
+      "Daily Pantry": vendor_daily_pantry
+      "dAILY  pANTRY": vendor_daily_pantry
+      "dAILY pANTRY": vendor_daily_pantry
+      "daily  pantry": vendor_daily_pantry
+      "daily pantry": vendor_daily_pantry
+      "BLUE  FORK  BISTRO": vendor_blue_fork_bistro
+      "BLUE FORK BISTRO": vendor_blue_fork_bistro
+      "Blue  Fork  Bistro": vendor_blue_fork_bistro
+      "Blue Fork Bistro": vendor_blue_fork_bistro
+      "bLUE  fORK  bISTRO": vendor_blue_fork_bistro
+      "bLUE fORK bISTRO": vendor_blue_fork_bistro
+      "blue  fork  bistro": vendor_blue_fork_bistro
+      "blue fork bistro": vendor_blue_fork_bistro
+      "TACO  LANE": vendor_taco_lane
+      "TACO LANE": vendor_taco_lane
+      "Taco  Lane": vendor_taco_lane
+      "Taco Lane": vendor_taco_lane
+      "tACO  lANE": vendor_taco_lane
+      "tACO lANE": vendor_taco_lane
+      "taco  lane": vendor_taco_lane
+      "taco lane": vendor_taco_lane
+      "NOODLE  HOUSE": vendor_noodle_house
+      "NOODLE HOUSE": vendor_noodle_house
+      "Noodle  House": vendor_noodle_house
+      "Noodle House": vendor_noodle_house
+      "nOODLE  hOUSE": vendor_noodle_house
+      "nOODLE hOUSE": vendor_noodle_house
+      "noodle  house": vendor_noodle_house
+      "noodle house": vendor_noodle_house
+      "SUNRISE  DINER": vendor_sunrise_diner
+      "SUNRISE DINER": vendor_sunrise_diner
+      "Sunrise  Diner": vendor_sunrise_diner
+      "Sunrise Diner": vendor_sunrise_diner
+      "sUNRISE  dINER": vendor_sunrise_diner
+      "sUNRISE dINER": vendor_sunrise_diner
+      "sunrise  diner": vendor_sunrise_diner
+      "sunrise diner": vendor_sunrise_diner
+      "METRO  TRANSIT": vendor_metro_transit
+      "METRO TRANSIT": vendor_metro_transit
+      "Metro  Transit": vendor_metro_transit
+      "Metro Transit": vendor_metro_transit
+      "mETRO  tRANSIT": vendor_metro_transit
+      "mETRO tRANSIT": vendor_metro_transit
+      "metro  transit": vendor_metro_transit
+      "metro transit": vendor_metro_transit
+      "CITY  CAB  CO": vendor_city_cab_co
+      "CITY CAB CO": vendor_city_cab_co
+      "City  Cab  Co": vendor_city_cab_co
+      "City Cab Co": vendor_city_cab_co
+      "cITY  cAB  cO": vendor_city_cab_co
+      "cITY cAB cO": vendor_city_cab_co
+      "city  cab  co": vendor_city_cab_co
+      "city cab co": vendor_city_cab_co
+      "RAPID  RAIL": vendor_rapid_rail
+      "RAPID RAIL": vendor_rapid_rail
+      "Rapid  Rail": vendor_rapid_rail
+      "Rapid Rail": vendor_rapid_rail
+      "rAPID  rAIL": vendor_rapid_rail
+      "rAPID rAIL": vendor_rapid_rail
+      "rapid  rail": vendor_rapid_rail
+      "rapid rail": vendor_rapid_rail
+      "BLUE  LINE  SCOOTERS": vendor_blue_line_scooters
+      "BLUE LINE SCOOTERS": vendor_blue_line_scooters
+      "Blue  Line  Scooters": vendor_blue_line_scooters
+      "Blue Line Scooters": vendor_blue_line_scooters
+      "bLUE  lINE  sCOOTERS": vendor_blue_line_scooters
+      "bLUE lINE sCOOTERS": vendor_blue_line_scooters
+      "blue  line  scooters": vendor_blue_line_scooters
+      "blue line scooters": vendor_blue_line_scooters
+      "NORTHSIDE  POWER": vendor_northside_power
+      "NORTHSIDE POWER": vendor_northside_power
+      "Northside  Power": vendor_northside_power
+      "Northside Power": vendor_northside_power
+      "nORTHSIDE  pOWER": vendor_northside_power
+      "nORTHSIDE pOWER": vendor_northside_power
+      "northside  power": vendor_northside_power
+      "northside power": vendor_northside_power
+      "CLEARWATER  UTILITY": vendor_clearwater_utility
+      "CLEARWATER UTILITY": vendor_clearwater_utility
+      "Clearwater  Utility": vendor_clearwater_utility
+      "Clearwater Utility": vendor_clearwater_utility
+      "cLEARWATER  uTILITY": vendor_clearwater_utility
+      "cLEARWATER uTILITY": vendor_clearwater_utility
+      "clearwater  utility": vendor_clearwater_utility
+      "clearwater utility": vendor_clearwater_utility
+      "FIBER  NET": vendor_fiber_net
+      "FIBER NET": vendor_fiber_net
+      "Fiber  Net": vendor_fiber_net
+      "Fiber Net": vendor_fiber_net
+      "fIBER  nET": vendor_fiber_net
+      "fIBER nET": vendor_fiber_net
+      "fiber  net": vendor_fiber_net
+      "fiber net": vendor_fiber_net
+      "METRO  GAS": vendor_metro_gas
+      "METRO GAS": vendor_metro_gas
+      "Metro  Gas": vendor_metro_gas
+      "Metro Gas": vendor_metro_gas
+      "mETRO  gAS": vendor_metro_gas
+      "mETRO gAS": vendor_metro_gas
+      "metro  gas": vendor_metro_gas
+      "metro gas": vendor_metro_gas
+      "MAPLE  COURT  APARTMENTS": vendor_maple_court_apartments
+      "MAPLE COURT APARTMENTS": vendor_maple_court_apartments
+      "Maple  Court  Apartments": vendor_maple_court_apartments
+      "Maple Court Apartments": vendor_maple_court_apartments
+      "mAPLE  cOURT  aPARTMENTS": vendor_maple_court_apartments
+      "mAPLE cOURT aPARTMENTS": vendor_maple_court_apartments
+      "maple  court  apartments": vendor_maple_court_apartments
+      "maple court apartments": vendor_maple_court_apartments
+      "RIVERSIDE  LOFTS": vendor_riverside_lofts
+      "RIVERSIDE LOFTS": vendor_riverside_lofts
+      "Riverside  Lofts": vendor_riverside_lofts
+      "Riverside Lofts": vendor_riverside_lofts
+      "rIVERSIDE  lOFTS": vendor_riverside_lofts
+      "rIVERSIDE lOFTS": vendor_riverside_lofts
+      "riverside  lofts": vendor_riverside_lofts
+      "riverside lofts": vendor_riverside_lofts
+      "OAK  STREET  PROPERTY": vendor_oak_street_property
+      "OAK STREET PROPERTY": vendor_oak_street_property
+      "Oak  Street  Property": vendor_oak_street_property
+      "Oak Street Property": vendor_oak_street_property
+      "oAK  sTREET  pROPERTY": vendor_oak_street_property
+      "oAK sTREET pROPERTY": vendor_oak_street_property
+      "oak  street  property": vendor_oak_street_property
+      "oak street property": vendor_oak_street_property
+      "STARLIGHT  CINEMA": vendor_starlight_cinema
+      "STARLIGHT CINEMA": vendor_starlight_cinema
+      "Starlight  Cinema": vendor_starlight_cinema
+      "Starlight Cinema": vendor_starlight_cinema
+      "sTARLIGHT  cINEMA": vendor_starlight_cinema
+      "sTARLIGHT cINEMA": vendor_starlight_cinema
+      "starlight  cinema": vendor_starlight_cinema
+      "starlight cinema": vendor_starlight_cinema
+      "VINYL  VAULT": vendor_vinyl_vault
+      "VINYL VAULT": vendor_vinyl_vault
+      "Vinyl  Vault": vendor_vinyl_vault
+      "Vinyl Vault": vendor_vinyl_vault
+      "vINYL  vAULT": vendor_vinyl_vault
+      "vINYL vAULT": vendor_vinyl_vault
+      "vinyl  vault": vendor_vinyl_vault
+      "vinyl vault": vendor_vinyl_vault
+      "GAME  DEN": vendor_game_den
+      "GAME DEN": vendor_game_den
+      "Game  Den": vendor_game_den
+      "Game Den": vendor_game_den
+      "gAME  dEN": vendor_game_den
+      "gAME dEN": vendor_game_den
+      "game  den": vendor_game_den
+      "game den": vendor_game_den
+      "RIVERSIDE  THEATER": vendor_riverside_theater
+      "RIVERSIDE THEATER": vendor_riverside_theater
+      "Riverside  Theater": vendor_riverside_theater
+      "Riverside Theater": vendor_riverside_theater
+      "rIVERSIDE  tHEATER": vendor_riverside_theater
+      "rIVERSIDE tHEATER": vendor_riverside_theater
+      "riverside  theater": vendor_riverside_theater
+      "riverside theater": vendor_riverside_theater
+      "GREENLEAF  PHARMACY": vendor_greenleaf_pharmacy
+      "GREENLEAF PHARMACY": vendor_greenleaf_pharmacy
+      "Greenleaf  Pharmacy": vendor_greenleaf_pharmacy
+      "Greenleaf Pharmacy": vendor_greenleaf_pharmacy
+      "gREENLEAF  pHARMACY": vendor_greenleaf_pharmacy
+      "gREENLEAF pHARMACY": vendor_greenleaf_pharmacy
+      "greenleaf  pharmacy": vendor_greenleaf_pharmacy
+      "greenleaf pharmacy": vendor_greenleaf_pharmacy
+      "SUMMIT  DENTAL": vendor_summit_dental
+      "SUMMIT DENTAL": vendor_summit_dental
+      "Summit  Dental": vendor_summit_dental
+      "Summit Dental": vendor_summit_dental
+      "sUMMIT  dENTAL": vendor_summit_dental
+      "sUMMIT dENTAL": vendor_summit_dental
+      "summit  dental": vendor_summit_dental
+      "summit dental": vendor_summit_dental
+      "WELLNESS  CLINIC": vendor_wellness_clinic
+      "WELLNESS CLINIC": vendor_wellness_clinic
+      "Wellness  Clinic": vendor_wellness_clinic
+      "Wellness Clinic": vendor_wellness_clinic
+      "wELLNESS  cLINIC": vendor_wellness_clinic
+      "wELLNESS cLINIC": vendor_wellness_clinic
+      "wellness  clinic": vendor_wellness_clinic
+      "wellness clinic": vendor_wellness_clinic
+      "CLEAR  VISION  OPTICS": vendor_clear_vision_optics
+      "CLEAR VISION OPTICS": vendor_clear_vision_optics
+      "Clear  Vision  Optics": vendor_clear_vision_optics
+      "Clear Vision Optics": vendor_clear_vision_optics
+      "cLEAR  vISION  oPTICS": vendor_clear_vision_optics
+      "cLEAR vISION oPTICS": vendor_clear_vision_optics
+      "clear  vision  optics": vendor_clear_vision_optics
+      "clear vision optics": vendor_clear_vision_optics
+      "PAPER  TRAIL  SUPPLY": vendor_paper_trail_supply
+      "PAPER TRAIL SUPPLY": vendor_paper_trail_supply
+      "Paper  Trail  Supply": vendor_paper_trail_supply
+      "Paper Trail Supply": vendor_paper_trail_supply
+      "pAPER  tRAIL  sUPPLY": vendor_paper_trail_supply
+      "pAPER tRAIL sUPPLY": vendor_paper_trail_supply
+      "paper  trail  supply": vendor_paper_trail_supply
+      "paper trail supply": vendor_paper_trail_supply
+      "DESK  DEPOT": vendor_desk_depot
+      "DESK DEPOT": vendor_desk_depot
+      "Desk  Depot": vendor_desk_depot
+      "Desk Depot": vendor_desk_depot
+      "dESK  dEPOT": vendor_desk_depot
+      "dESK dEPOT": vendor_desk_depot
+      "desk  depot": vendor_desk_depot
+      "desk depot": vendor_desk_depot
+      "PRINT  HUB": vendor_print_hub
+      "PRINT HUB": vendor_print_hub
+      "Print  Hub": vendor_print_hub
+      "Print Hub": vendor_print_hub
+      "pRINT  hUB": vendor_print_hub
+      "pRINT hUB": vendor_print_hub
+      "print  hub": vendor_print_hub
+      "print hub": vendor_print_hub
+      "CABLE  DEPOT": vendor_cable_depot
+      "CABLE DEPOT": vendor_cable_depot
+      "Cable  Depot": vendor_cable_depot
+      "Cable Depot": vendor_cable_depot
+      "cABLE  dEPOT": vendor_cable_depot
+      "cABLE dEPOT": vendor_cable_depot
+      "cable  depot": vendor_cable_depot
+      "cable depot": vendor_cable_depot
+      "*": vendor_fix
+  - {name: vendor_whole_harvest_market, type: vote, column: vendor, models: [qwen2.5:3b], batch: 20, prompt: ../prompts/set/vendor_whole_harvest_market.md}
+  - {name: vendor_corner_grocer, type: vote, column: vendor, models: [qwen2.5:3b], batch: 20, prompt: ../prompts/set/vendor_corner_grocer.md}
+  - {name: vendor_fresh_fields, type: vote, column: vendor, models: [qwen2.5:3b], batch: 20, prompt: ../prompts/set/vendor_fresh_fields.md}
+  - {name: vendor_daily_pantry, type: vote, column: vendor, models: [qwen2.5:3b], batch: 20, prompt: ../prompts/set/vendor_daily_pantry.md}
+  - {name: vendor_blue_fork_bistro, type: vote, column: vendor, models: [qwen2.5:3b], batch: 20, prompt: ../prompts/set/vendor_blue_fork_bistro.md}
+  - {name: vendor_taco_lane, type: vote, column: vendor, models: [qwen2.5:3b], batch: 20, prompt: ../prompts/set/vendor_taco_lane.md}
+  - {name: vendor_noodle_house, type: vote, column: vendor, models: [qwen2.5:3b], batch: 20, prompt: ../prompts/set/vendor_noodle_house.md}
+  - {name: vendor_sunrise_diner, type: vote, column: vendor, models: [qwen2.5:3b], batch: 20, prompt: ../prompts/set/vendor_sunrise_diner.md}
+  - {name: vendor_metro_transit, type: vote, column: vendor, models: [qwen2.5:3b], batch: 20, prompt: ../prompts/set/vendor_metro_transit.md}
+  - {name: vendor_city_cab_co, type: vote, column: vendor, models: [qwen2.5:3b], batch: 20, prompt: ../prompts/set/vendor_city_cab_co.md}
+  - {name: vendor_rapid_rail, type: vote, column: vendor, models: [qwen2.5:3b], batch: 20, prompt: ../prompts/set/vendor_rapid_rail.md}
+  - {name: vendor_blue_line_scooters, type: vote, column: vendor, models: [qwen2.5:3b], batch: 20, prompt: ../prompts/set/vendor_blue_line_scooters.md}
+  - {name: vendor_northside_power, type: vote, column: vendor, models: [qwen2.5:3b], batch: 20, prompt: ../prompts/set/vendor_northside_power.md}
+  - {name: vendor_clearwater_utility, type: vote, column: vendor, models: [qwen2.5:3b], batch: 20, prompt: ../prompts/set/vendor_clearwater_utility.md}
+  - {name: vendor_fiber_net, type: vote, column: vendor, models: [qwen2.5:3b], batch: 20, prompt: ../prompts/set/vendor_fiber_net.md}
+  - {name: vendor_metro_gas, type: vote, column: vendor, models: [qwen2.5:3b], batch: 20, prompt: ../prompts/set/vendor_metro_gas.md}
+  - {name: vendor_maple_court_apartments, type: vote, column: vendor, models: [qwen2.5:3b], batch: 20, prompt: ../prompts/set/vendor_maple_court_apartments.md}
+  - {name: vendor_riverside_lofts, type: vote, column: vendor, models: [qwen2.5:3b], batch: 20, prompt: ../prompts/set/vendor_riverside_lofts.md}
+  - {name: vendor_oak_street_property, type: vote, column: vendor, models: [qwen2.5:3b], batch: 20, prompt: ../prompts/set/vendor_oak_street_property.md}
+  - {name: vendor_starlight_cinema, type: vote, column: vendor, models: [qwen2.5:3b], batch: 20, prompt: ../prompts/set/vendor_starlight_cinema.md}
+  - {name: vendor_vinyl_vault, type: vote, column: vendor, models: [qwen2.5:3b], batch: 20, prompt: ../prompts/set/vendor_vinyl_vault.md}
+  - {name: vendor_game_den, type: vote, column: vendor, models: [qwen2.5:3b], batch: 20, prompt: ../prompts/set/vendor_game_den.md}
+  - {name: vendor_riverside_theater, type: vote, column: vendor, models: [qwen2.5:3b], batch: 20, prompt: ../prompts/set/vendor_riverside_theater.md}
+  - {name: vendor_greenleaf_pharmacy, type: vote, column: vendor, models: [qwen2.5:3b], batch: 20, prompt: ../prompts/set/vendor_greenleaf_pharmacy.md}
+  - {name: vendor_summit_dental, type: vote, column: vendor, models: [qwen2.5:3b], batch: 20, prompt: ../prompts/set/vendor_summit_dental.md}
+  - {name: vendor_wellness_clinic, type: vote, column: vendor, models: [qwen2.5:3b], batch: 20, prompt: ../prompts/set/vendor_wellness_clinic.md}
+  - {name: vendor_clear_vision_optics, type: vote, column: vendor, models: [qwen2.5:3b], batch: 20, prompt: ../prompts/set/vendor_clear_vision_optics.md}
+  - {name: vendor_paper_trail_supply, type: vote, column: vendor, models: [qwen2.5:3b], batch: 20, prompt: ../prompts/set/vendor_paper_trail_supply.md}
+  - {name: vendor_desk_depot, type: vote, column: vendor, models: [qwen2.5:3b], batch: 20, prompt: ../prompts/set/vendor_desk_depot.md}
+  - {name: vendor_print_hub, type: vote, column: vendor, models: [qwen2.5:3b], batch: 20, prompt: ../prompts/set/vendor_print_hub.md}
+  - {name: vendor_cable_depot, type: vote, column: vendor, models: [qwen2.5:3b], batch: 20, prompt: ../prompts/set/vendor_cable_depot.md}
+  - {name: vendor_fix, type: vote, column: vendor, models: [qwen2.5:3b], batch: 2, prompt: ../prompts/fn_vendor.md}
+
+  # 5. Category is a function of the (now clean) vendor, so the route is the lookup table.
+  - name: categories
+    type: route
+    by: vendor
+    to:
+      "Whole Harvest Market": category_groceries
+      "Corner Grocer": category_groceries
+      "Fresh Fields": category_groceries
+      "Daily Pantry": category_groceries
+      "Blue Fork Bistro": category_dining
+      "Taco Lane": category_dining
+      "Noodle House": category_dining
+      "Sunrise Diner": category_dining
+      "Metro Transit": category_transport
+      "City Cab Co": category_transport
+      "Rapid Rail": category_transport
+      "Blue Line Scooters": category_transport
+      "Northside Power": category_utilities
+      "Clearwater Utility": category_utilities
+      "Fiber Net": category_utilities
+      "Metro Gas": category_utilities
+      "Maple Court Apartments": category_rent
+      "Riverside Lofts": category_rent
+      "Oak Street Property": category_rent
+      "Starlight Cinema": category_entertainment
+      "Vinyl Vault": category_entertainment
+      "Game Den": category_entertainment
+      "Riverside Theater": category_entertainment
+      "Greenleaf Pharmacy": category_health
+      "Summit Dental": category_health
+      "Wellness Clinic": category_health
+      "Clear Vision Optics": category_health
+      "Paper Trail Supply": category_office
+      "Desk Depot": category_office
+      "Print Hub": category_office
+      "Cable Depot": category_office
+      "*": category_fix
+  - {name: category_groceries, type: vote, column: category, models: [qwen2.5:3b], batch: 20, prompt: ../prompts/set/category_groceries.md}
+  - {name: category_dining, type: vote, column: category, models: [qwen2.5:3b], batch: 20, prompt: ../prompts/set/category_dining.md}
+  - {name: category_transport, type: vote, column: category, models: [qwen2.5:3b], batch: 20, prompt: ../prompts/set/category_transport.md}
+  - {name: category_utilities, type: vote, column: category, models: [qwen2.5:3b], batch: 20, prompt: ../prompts/set/category_utilities.md}
+  - {name: category_rent, type: vote, column: category, models: [qwen2.5:3b], batch: 20, prompt: ../prompts/set/category_rent.md}
+  - {name: category_entertainment, type: vote, column: category, models: [qwen2.5:3b], batch: 20, prompt: ../prompts/set/category_entertainment.md}
+  - {name: category_health, type: vote, column: category, models: [qwen2.5:3b], batch: 20, prompt: ../prompts/set/category_health.md}
+  - {name: category_office, type: vote, column: category, models: [qwen2.5:3b], batch: 20, prompt: ../prompts/set/category_office.md}
+  - {name: category_fix, type: vote, column: category, models: [qwen2.5:3b], batch: 5, prompt: ../prompts/fn_category.md}
+
+  # 6. Note: seven fixed notes or blank. Each form routes to a stage told the right note.
+  - name: notes
+    type: route
+    by: note
+    to:
+      "": note_blank
+      "monthly": note_monthly
+      "“\tmonthly”": note_monthly
+      "“  monthly”": note_monthly
+      "“monthly   ”": note_monthly
+      "“monthly”": note_monthly
+      "reimbursable": note_reimbursable
+      "“\treimbursable”": note_reimbursable
+      "“  reimbursable”": note_reimbursable
+      "“reimbursable   ”": note_reimbursable
+      "“reimbursable”": note_reimbursable
+      "shared  with  roommate": note_shared_with_roommate
+      "shared with roommate": note_shared_with_roommate
+      "“\tshared with roommate”": note_shared_with_roommate
+      "“  shared with roommate”": note_shared_with_roommate
+      "“shared  with  roommate”": note_shared_with_roommate
+      "“shared with roommate   ”": note_shared_with_roommate
+      "“shared with roommate”": note_shared_with_roommate
+      "receipt  attached": note_receipt_attached
+      "receipt attached": note_receipt_attached
+      "“\treceipt attached”": note_receipt_attached
+      "“  receipt attached”": note_receipt_attached
+      "“receipt  attached”": note_receipt_attached
+      "“receipt attached   ”": note_receipt_attached
+      "“receipt attached”": note_receipt_attached
+      "paid  by  card": note_paid_by_card
+      "paid by card": note_paid_by_card
+      "“\tpaid by card”": note_paid_by_card
+      "“  paid by card”": note_paid_by_card
+      "“paid  by  card”": note_paid_by_card
+      "“paid by card   ”": note_paid_by_card
+      "“paid by card”": note_paid_by_card
+      "auto-pay": note_auto_pay
+      "“\tauto-pay”": note_auto_pay
+      "“  auto-pay”": note_auto_pay
+      "“auto-pay   ”": note_auto_pay
+      "“auto-pay”": note_auto_pay
+      "gift": note_gift
+      "“\tgift”": note_gift
+      "“  gift”": note_gift
+      "“gift   ”": note_gift
+      "“gift”": note_gift
+  - {name: note_blank, type: vote, column: note, models: [qwen2.5:3b], batch: 20, prompt: ../prompts/set/note_blank.md}
+  - {name: note_monthly, type: vote, column: note, models: [qwen2.5:3b], batch: 20, prompt: ../prompts/set/note_monthly.md}
+  - {name: note_reimbursable, type: vote, column: note, models: [qwen2.5:3b], batch: 20, prompt: ../prompts/set/note_reimbursable.md}
+  - {name: note_shared_with_roommate, type: vote, column: note, models: [qwen2.5:3b], batch: 20, prompt: ../prompts/set/note_shared_with_roommate.md}
+  - {name: note_receipt_attached, type: vote, column: note, models: [qwen2.5:3b], batch: 20, prompt: ../prompts/set/note_receipt_attached.md}
+  - {name: note_paid_by_card, type: vote, column: note, models: [qwen2.5:3b], batch: 20, prompt: ../prompts/set/note_paid_by_card.md}
+  - {name: note_auto_pay, type: vote, column: note, models: [qwen2.5:3b], batch: 20, prompt: ../prompts/set/note_auto_pay.md}
+  - {name: note_gift, type: vote, column: note, models: [qwen2.5:3b], batch: 20, prompt: ../prompts/set/note_gift.md}
+
+  # 7. Dedup. Copies share an id and, once cleaned, a category, so a category route puts them in one
+  #    request. The model flags EVERY copy (the first answer per id wins); the referee keeps one.
+  - name: buckets
+    type: route
+    by: category
+    to:
+      groceries: dedup_groceries
+      dining: dedup_dining
+      transport: dedup_transport
+      utilities: dedup_utilities
+      rent: dedup_rent
+      entertainment: dedup_entertainment
+      health: dedup_health
+      office: dedup_office
+      "*": dedup_other
+  - {name: dedup_groceries, type: map, model: qwen2.5:3b, batch: 25, prompt: ../prompts/fn_dedup.md}
+  - {name: dedup_dining, type: map, model: qwen2.5:3b, batch: 25, prompt: ../prompts/fn_dedup.md}
+  - {name: dedup_transport, type: map, model: qwen2.5:3b, batch: 25, prompt: ../prompts/fn_dedup.md}
+  - {name: dedup_utilities, type: map, model: qwen2.5:3b, batch: 25, prompt: ../prompts/fn_dedup.md}
+  - {name: dedup_rent, type: map, model: qwen2.5:3b, batch: 25, prompt: ../prompts/fn_dedup.md}
+  - {name: dedup_entertainment, type: map, model: qwen2.5:3b, batch: 25, prompt: ../prompts/fn_dedup.md}
+  - {name: dedup_health, type: map, model: qwen2.5:3b, batch: 25, prompt: ../prompts/fn_dedup.md}
+  - {name: dedup_office, type: map, model: qwen2.5:3b, batch: 25, prompt: ../prompts/fn_dedup.md}
+  - {name: dedup_other, type: map, model: qwen2.5:3b, batch: 25, prompt: ../prompts/fn_dedup.md}
