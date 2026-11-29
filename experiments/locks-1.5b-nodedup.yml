@@ -1,0 +1,46 @@
+name: locks-1.5b-nodedup
+stages:
+  # 1. Junk out first, for free: a route sends empty-id rows (headers, TOTAL, dashes, blanks) to one tiny call.
+  - name: junk
+    type: route
+    by: id
+    to:
+      "": drop_junk
+  - name: drop_junk
+    type: map
+    model: qwen2.5:1.5b
+    batch: 10
+    prompt: ../prompts/fn_drop_junk.md
+
+  # 2-6. One column per stage. A single-model vote can only change its own column, so a stage
+  #      can never break a cell it does not own. Replies carry only id + that column.
+  - name: amount
+    type: vote
+    column: amount
+    models: [qwen2.5:1.5b]
+    batch: 2
+    prompt: ../prompts/fn_amount.md
+  - name: note
+    type: vote
+    column: note
+    models: [qwen2.5:1.5b]
+    batch: 5
+    prompt: ../prompts/fn_note.md
+  - name: date
+    type: vote
+    column: date
+    models: [qwen2.5:1.5b]
+    batch: 2
+    prompt: ../prompts/fn_date.md
+  - name: vendor
+    type: vote
+    column: vendor
+    models: [qwen2.5:1.5b]
+    batch: 2
+    prompt: ../prompts/fn_vendor.md
+  - name: category
+    type: vote
+    column: category
+    models: [qwen2.5:1.5b]
+    batch: 5
+    prompt: ../prompts/fn_category.md
