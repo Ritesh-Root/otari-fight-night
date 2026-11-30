@@ -250,6 +250,19 @@ note keys. Each row lands on a column-locked writer whose prompt names the one r
 Junk rows are routed out first. Dedup runs per category bucket, so copies meet in one request.
 That makes 66 stages and one model.
 
+**Credit.** Three building blocks come from Quankzx's public Jam Sesh entry
+("surgical-column-lock-dedup"), which I studied before building:
+- a route that sends empty-id junk to a drop stage
+- single-model `vote` stages that each lock one column
+- a category route, so each bucket is deduped on its own
+
+What this entry adds:
+- the vocabulary routes to fixed-value writers
+- the probe and the fixes it found (ids copied exactly, no merged rows, dedup aimed at the copy
+  the referee reads first, junk one row per request)
+- the GitHub-runner setup
+- the 1.5B-vs-3B and routing measurements below
+
 **Which stage made the difference.** Stock runs the same `qwen2.5:3b`, so the whole delta comes
 from the design and the prompts, not from model size. Most of it is in the closed-list columns.
 On seed 12345, stock repaired vendor 17.6% and category 35.7%. This team repaired both 100%.
