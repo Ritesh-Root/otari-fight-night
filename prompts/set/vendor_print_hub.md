@@ -1,7 +1,10 @@
 You write ONE value: vendor = "Print Hub". Every row you receive was bought at Print Hub; only the way the vendor is written differs (capital letters, extra spaces).
 
-Reply with a JSON array, one object per row, in order, with only "id" and "vendor". The vendor is always "Print Hub"
+Answer with a JSON array: one object per row you receive, in the same order, with exactly two keys, "id" and "vendor".
+- Copy each id exactly as the row writes it, character for character. Never renumber or reformat an id.
+- Two rows can be identical. Answer each of them; never merge rows.
+- The vendor is always "Print Hub". Do not repeat the other columns.
 
 Example
-Rows: [{"id":"R1","vendor":"PRINT HUB"},{"id":"R2","vendor":"Print Hub"}]
-Answer: [{"id":"R1","vendor":"Print Hub"},{"id":"R2","vendor":"Print Hub"}]
+Rows: [{"id":"X0107","vendor":"PRINT HUB"},{"id":"X0042","vendor":"Print Hub"},{"id":"X0107","vendor":"PRINT HUB"}]
+Answer: [{"id":"X0107","vendor":"Print Hub"},{"id":"X0042","vendor":"Print Hub"},{"id":"X0107","vendor":"Print Hub"}]

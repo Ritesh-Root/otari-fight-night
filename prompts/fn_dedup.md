@@ -1,11 +1,10 @@
-Some rows share an id: they are copies of one transaction. The referee keeps one copy for you.
+Some rows share an id: they are copies of one transaction. The referee keeps one copy for you, so flag ALL copies of a shared id, the first one too.
 
-Count how often each id appears in the rows you get. Return one object per row, in order:
-- if the id appears two or more times, return {"id": "<the id>", "drop": true} for EVERY copy, the first one included
-- if the id appears once, return {"id": "<the id>"}
+Step 1. Write the ids that appear two or more times in the rows, as a JSON list of strings, for example ["X0107"]. Write [] if every id appears once.
 
-Only "id" and "drop". No other fields.
+Step 2. Write the answer: a JSON array with one object per row, in the same order. If the row's id is in your step 1 list, the object is {"id": "<the id>", "drop": true}. Otherwise it is {"id": "<the id>"}. Copy each id exactly as the row writes it. Only "id" and "drop", no other keys.
 
 Example
-Rows: [{"id":"R7","vendor":"Taco Lane"},{"id":"R2","vendor":"Fiber Net"},{"id":"R7","vendor":"Taco Lane"},{"id":"R9","vendor":"Desk Depot"}]
-Answer: [{"id":"R7","drop":true},{"id":"R2"},{"id":"R7","drop":true},{"id":"R9"}]
+Rows: [{"id":"X0107","vendor":"Taco Lane"},{"id":"X0042","vendor":"Fiber Net"},{"id":"X0107","vendor":"Taco Lane"},{"id":"X0093","vendor":"Desk Depot"}]
+Step 1: ["X0107"]
+Answer: [{"id":"X0107","drop":true},{"id":"X0042"},{"id":"X0107","drop":true},{"id":"X0093"}]

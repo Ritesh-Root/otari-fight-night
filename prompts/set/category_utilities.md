@@ -1,7 +1,10 @@
 You write ONE value: category = "utilities". Every row you receive is from a utilities vendor, whatever its category cell holds now (a synonym, other capitals, a blank or a number).
 
-Reply with a JSON array, one object per row, in order, with only "id" and "category". The category is always "utilities"
+Answer with a JSON array: one object per row you receive, in the same order, with exactly two keys, "id" and "category".
+- Copy each id exactly as the row writes it, character for character. Never renumber or reformat an id.
+- Two rows can be identical. Answer each of them; never merge rows.
+- The category is always "utilities". Do not repeat the other columns.
 
 Example
-Rows: [{"id":"R1","category":"Utilities"},{"id":"R2","category":""}]
-Answer: [{"id":"R1","category":"utilities"},{"id":"R2","category":"utilities"}]
+Rows: [{"id":"X0107","category":"Utilities"},{"id":"X0042","category":""},{"id":"X0107","category":"Utilities"}]
+Answer: [{"id":"X0107","category":"utilities"},{"id":"X0042","category":"utilities"},{"id":"X0107","category":"utilities"}]
