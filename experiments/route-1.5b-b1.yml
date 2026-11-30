@@ -267,37 +267,37 @@ stages:
       "cable  depot": vendor_cable_depot
       "cable depot": vendor_cable_depot
       "*": vendor_fix
-  - {name: vendor_whole_harvest_market, type: vote, column: vendor, models: [qwen2.5:1.5b], batch: 20, prompt: ../prompts/set/vendor_whole_harvest_market.md}
-  - {name: vendor_corner_grocer, type: vote, column: vendor, models: [qwen2.5:1.5b], batch: 20, prompt: ../prompts/set/vendor_corner_grocer.md}
-  - {name: vendor_fresh_fields, type: vote, column: vendor, models: [qwen2.5:1.5b], batch: 20, prompt: ../prompts/set/vendor_fresh_fields.md}
-  - {name: vendor_daily_pantry, type: vote, column: vendor, models: [qwen2.5:1.5b], batch: 20, prompt: ../prompts/set/vendor_daily_pantry.md}
-  - {name: vendor_blue_fork_bistro, type: vote, column: vendor, models: [qwen2.5:1.5b], batch: 20, prompt: ../prompts/set/vendor_blue_fork_bistro.md}
-  - {name: vendor_taco_lane, type: vote, column: vendor, models: [qwen2.5:1.5b], batch: 20, prompt: ../prompts/set/vendor_taco_lane.md}
-  - {name: vendor_noodle_house, type: vote, column: vendor, models: [qwen2.5:1.5b], batch: 20, prompt: ../prompts/set/vendor_noodle_house.md}
-  - {name: vendor_sunrise_diner, type: vote, column: vendor, models: [qwen2.5:1.5b], batch: 20, prompt: ../prompts/set/vendor_sunrise_diner.md}
-  - {name: vendor_metro_transit, type: vote, column: vendor, models: [qwen2.5:1.5b], batch: 20, prompt: ../prompts/set/vendor_metro_transit.md}
-  - {name: vendor_city_cab_co, type: vote, column: vendor, models: [qwen2.5:1.5b], batch: 20, prompt: ../prompts/set/vendor_city_cab_co.md}
-  - {name: vendor_rapid_rail, type: vote, column: vendor, models: [qwen2.5:1.5b], batch: 20, prompt: ../prompts/set/vendor_rapid_rail.md}
-  - {name: vendor_blue_line_scooters, type: vote, column: vendor, models: [qwen2.5:1.5b], batch: 20, prompt: ../prompts/set/vendor_blue_line_scooters.md}
-  - {name: vendor_northside_power, type: vote, column: vendor, models: [qwen2.5:1.5b], batch: 20, prompt: ../prompts/set/vendor_northside_power.md}
-  - {name: vendor_clearwater_utility, type: vote, column: vendor, models: [qwen2.5:1.5b], batch: 20, prompt: ../prompts/set/vendor_clearwater_utility.md}
-  - {name: vendor_fiber_net, type: vote, column: vendor, models: [qwen2.5:1.5b], batch: 20, prompt: ../prompts/set/vendor_fiber_net.md}
-  - {name: vendor_metro_gas, type: vote, column: vendor, models: [qwen2.5:1.5b], batch: 20, prompt: ../prompts/set/vendor_metro_gas.md}
-  - {name: vendor_maple_court_apartments, type: vote, column: vendor, models: [qwen2.5:1.5b], batch: 20, prompt: ../prompts/set/vendor_maple_court_apartments.md}
-  - {name: vendor_riverside_lofts, type: vote, column: vendor, models: [qwen2.5:1.5b], batch: 20, prompt: ../prompts/set/vendor_riverside_lofts.md}
-  - {name: vendor_oak_street_property, type: vote, column: vendor, models: [qwen2.5:1.5b], batch: 20, prompt: ../prompts/set/vendor_oak_street_property.md}
-  - {name: vendor_starlight_cinema, type: vote, column: vendor, models: [qwen2.5:1.5b], batch: 20, prompt: ../prompts/set/vendor_starlight_cinema.md}
-  - {name: vendor_vinyl_vault, type: vote, column: vendor, models: [qwen2.5:1.5b], batch: 20, prompt: ../prompts/set/vendor_vinyl_vault.md}
-  - {name: vendor_game_den, type: vote, column: vendor, models: [qwen2.5:1.5b], batch: 20, prompt: ../prompts/set/vendor_game_den.md}
-  - {name: vendor_riverside_theater, type: vote, column: vendor, models: [qwen2.5:1.5b], batch: 20, prompt: ../prompts/set/vendor_riverside_theater.md}
-  - {name: vendor_greenleaf_pharmacy, type: vote, column: vendor, models: [qwen2.5:1.5b], batch: 20, prompt: ../prompts/set/vendor_greenleaf_pharmacy.md}
-  - {name: vendor_summit_dental, type: vote, column: vendor, models: [qwen2.5:1.5b], batch: 20, prompt: ../prompts/set/vendor_summit_dental.md}
-  - {name: vendor_wellness_clinic, type: vote, column: vendor, models: [qwen2.5:1.5b], batch: 20, prompt: ../prompts/set/vendor_wellness_clinic.md}
-  - {name: vendor_clear_vision_optics, type: vote, column: vendor, models: [qwen2.5:1.5b], batch: 20, prompt: ../prompts/set/vendor_clear_vision_optics.md}
-  - {name: vendor_paper_trail_supply, type: vote, column: vendor, models: [qwen2.5:1.5b], batch: 20, prompt: ../prompts/set/vendor_paper_trail_supply.md}
-  - {name: vendor_desk_depot, type: vote, column: vendor, models: [qwen2.5:1.5b], batch: 20, prompt: ../prompts/set/vendor_desk_depot.md}
-  - {name: vendor_print_hub, type: vote, column: vendor, models: [qwen2.5:1.5b], batch: 20, prompt: ../prompts/set/vendor_print_hub.md}
-  - {name: vendor_cable_depot, type: vote, column: vendor, models: [qwen2.5:1.5b], batch: 20, prompt: ../prompts/set/vendor_cable_depot.md}
+  - {name: vendor_whole_harvest_market, type: vote, column: vendor, models: [qwen2.5:1.5b], batch: 5, prompt: ../prompts/set/vendor_whole_harvest_market.md}
+  - {name: vendor_corner_grocer, type: vote, column: vendor, models: [qwen2.5:1.5b], batch: 5, prompt: ../prompts/set/vendor_corner_grocer.md}
+  - {name: vendor_fresh_fields, type: vote, column: vendor, models: [qwen2.5:1.5b], batch: 5, prompt: ../prompts/set/vendor_fresh_fields.md}
+  - {name: vendor_daily_pantry, type: vote, column: vendor, models: [qwen2.5:1.5b], batch: 5, prompt: ../prompts/set/vendor_daily_pantry.md}
+  - {name: vendor_blue_fork_bistro, type: vote, column: vendor, models: [qwen2.5:1.5b], batch: 5, prompt: ../prompts/set/vendor_blue_fork_bistro.md}
+  - {name: vendor_taco_lane, type: vote, column: vendor, models: [qwen2.5:1.5b], batch: 5, prompt: ../prompts/set/vendor_taco_lane.md}
+  - {name: vendor_noodle_house, type: vote, column: vendor, models: [qwen2.5:1.5b], batch: 5, prompt: ../prompts/set/vendor_noodle_house.md}
+  - {name: vendor_sunrise_diner, type: vote, column: vendor, models: [qwen2.5:1.5b], batch: 5, prompt: ../prompts/set/vendor_sunrise_diner.md}
+  - {name: vendor_metro_transit, type: vote, column: vendor, models: [qwen2.5:1.5b], batch: 5, prompt: ../prompts/set/vendor_metro_transit.md}
+  - {name: vendor_city_cab_co, type: vote, column: vendor, models: [qwen2.5:1.5b], batch: 5, prompt: ../prompts/set/vendor_city_cab_co.md}
+  - {name: vendor_rapid_rail, type: vote, column: vendor, models: [qwen2.5:1.5b], batch: 5, prompt: ../prompts/set/vendor_rapid_rail.md}
+  - {name: vendor_blue_line_scooters, type: vote, column: vendor, models: [qwen2.5:1.5b], batch: 5, prompt: ../prompts/set/vendor_blue_line_scooters.md}
+  - {name: vendor_northside_power, type: vote, column: vendor, models: [qwen2.5:1.5b], batch: 5, prompt: ../prompts/set/vendor_northside_power.md}
+  - {name: vendor_clearwater_utility, type: vote, column: vendor, models: [qwen2.5:1.5b], batch: 5, prompt: ../prompts/set/vendor_clearwater_utility.md}
+  - {name: vendor_fiber_net, type: vote, column: vendor, models: [qwen2.5:1.5b], batch: 5, prompt: ../prompts/set/vendor_fiber_net.md}
+  - {name: vendor_metro_gas, type: vote, column: vendor, models: [qwen2.5:1.5b], batch: 5, prompt: ../prompts/set/vendor_metro_gas.md}
+  - {name: vendor_maple_court_apartments, type: vote, column: vendor, models: [qwen2.5:1.5b], batch: 5, prompt: ../prompts/set/vendor_maple_court_apartments.md}
+  - {name: vendor_riverside_lofts, type: vote, column: vendor, models: [qwen2.5:1.5b], batch: 5, prompt: ../prompts/set/vendor_riverside_lofts.md}
+  - {name: vendor_oak_street_property, type: vote, column: vendor, models: [qwen2.5:1.5b], batch: 5, prompt: ../prompts/set/vendor_oak_street_property.md}
+  - {name: vendor_starlight_cinema, type: vote, column: vendor, models: [qwen2.5:1.5b], batch: 5, prompt: ../prompts/set/vendor_starlight_cinema.md}
+  - {name: vendor_vinyl_vault, type: vote, column: vendor, models: [qwen2.5:1.5b], batch: 5, prompt: ../prompts/set/vendor_vinyl_vault.md}
+  - {name: vendor_game_den, type: vote, column: vendor, models: [qwen2.5:1.5b], batch: 5, prompt: ../prompts/set/vendor_game_den.md}
+  - {name: vendor_riverside_theater, type: vote, column: vendor, models: [qwen2.5:1.5b], batch: 5, prompt: ../prompts/set/vendor_riverside_theater.md}
+  - {name: vendor_greenleaf_pharmacy, type: vote, column: vendor, models: [qwen2.5:1.5b], batch: 5, prompt: ../prompts/set/vendor_greenleaf_pharmacy.md}
+  - {name: vendor_summit_dental, type: vote, column: vendor, models: [qwen2.5:1.5b], batch: 5, prompt: ../prompts/set/vendor_summit_dental.md}
+  - {name: vendor_wellness_clinic, type: vote, column: vendor, models: [qwen2.5:1.5b], batch: 5, prompt: ../prompts/set/vendor_wellness_clinic.md}
+  - {name: vendor_clear_vision_optics, type: vote, column: vendor, models: [qwen2.5:1.5b], batch: 5, prompt: ../prompts/set/vendor_clear_vision_optics.md}
+  - {name: vendor_paper_trail_supply, type: vote, column: vendor, models: [qwen2.5:1.5b], batch: 5, prompt: ../prompts/set/vendor_paper_trail_supply.md}
+  - {name: vendor_desk_depot, type: vote, column: vendor, models: [qwen2.5:1.5b], batch: 5, prompt: ../prompts/set/vendor_desk_depot.md}
+  - {name: vendor_print_hub, type: vote, column: vendor, models: [qwen2.5:1.5b], batch: 5, prompt: ../prompts/set/vendor_print_hub.md}
+  - {name: vendor_cable_depot, type: vote, column: vendor, models: [qwen2.5:1.5b], batch: 5, prompt: ../prompts/set/vendor_cable_depot.md}
   - {name: vendor_fix, type: vote, column: vendor, models: [qwen2.5:1.5b], batch: 2, prompt: ../prompts/fn_vendor.md}
 
   # 5. Category is a function of the (now clean) vendor, so the route is the lookup table.
@@ -337,14 +337,14 @@ stages:
       "Print Hub": category_office
       "Cable Depot": category_office
       "*": category_fix
-  - {name: category_groceries, type: vote, column: category, models: [qwen2.5:1.5b], batch: 20, prompt: ../prompts/set/category_groceries.md}
-  - {name: category_dining, type: vote, column: category, models: [qwen2.5:1.5b], batch: 20, prompt: ../prompts/set/category_dining.md}
-  - {name: category_transport, type: vote, column: category, models: [qwen2.5:1.5b], batch: 20, prompt: ../prompts/set/category_transport.md}
-  - {name: category_utilities, type: vote, column: category, models: [qwen2.5:1.5b], batch: 20, prompt: ../prompts/set/category_utilities.md}
-  - {name: category_rent, type: vote, column: category, models: [qwen2.5:1.5b], batch: 20, prompt: ../prompts/set/category_rent.md}
-  - {name: category_entertainment, type: vote, column: category, models: [qwen2.5:1.5b], batch: 20, prompt: ../prompts/set/category_entertainment.md}
-  - {name: category_health, type: vote, column: category, models: [qwen2.5:1.5b], batch: 20, prompt: ../prompts/set/category_health.md}
-  - {name: category_office, type: vote, column: category, models: [qwen2.5:1.5b], batch: 20, prompt: ../prompts/set/category_office.md}
+  - {name: category_groceries, type: vote, column: category, models: [qwen2.5:1.5b], batch: 5, prompt: ../prompts/set/category_groceries.md}
+  - {name: category_dining, type: vote, column: category, models: [qwen2.5:1.5b], batch: 5, prompt: ../prompts/set/category_dining.md}
+  - {name: category_transport, type: vote, column: category, models: [qwen2.5:1.5b], batch: 5, prompt: ../prompts/set/category_transport.md}
+  - {name: category_utilities, type: vote, column: category, models: [qwen2.5:1.5b], batch: 5, prompt: ../prompts/set/category_utilities.md}
+  - {name: category_rent, type: vote, column: category, models: [qwen2.5:1.5b], batch: 5, prompt: ../prompts/set/category_rent.md}
+  - {name: category_entertainment, type: vote, column: category, models: [qwen2.5:1.5b], batch: 5, prompt: ../prompts/set/category_entertainment.md}
+  - {name: category_health, type: vote, column: category, models: [qwen2.5:1.5b], batch: 5, prompt: ../prompts/set/category_health.md}
+  - {name: category_office, type: vote, column: category, models: [qwen2.5:1.5b], batch: 5, prompt: ../prompts/set/category_office.md}
   - {name: category_fix, type: vote, column: category, models: [qwen2.5:1.5b], batch: 5, prompt: ../prompts/fn_category.md}
 
   # 6. Note: seven fixed notes or blank. Each form routes to a stage told the right note.
@@ -394,14 +394,14 @@ stages:
       "“  gift”": note_gift
       "“gift   ”": note_gift
       "“gift”": note_gift
-  - {name: note_blank, type: vote, column: note, models: [qwen2.5:1.5b], batch: 20, prompt: ../prompts/set/note_blank.md}
-  - {name: note_monthly, type: vote, column: note, models: [qwen2.5:1.5b], batch: 20, prompt: ../prompts/set/note_monthly.md}
-  - {name: note_reimbursable, type: vote, column: note, models: [qwen2.5:1.5b], batch: 20, prompt: ../prompts/set/note_reimbursable.md}
-  - {name: note_shared_with_roommate, type: vote, column: note, models: [qwen2.5:1.5b], batch: 20, prompt: ../prompts/set/note_shared_with_roommate.md}
-  - {name: note_receipt_attached, type: vote, column: note, models: [qwen2.5:1.5b], batch: 20, prompt: ../prompts/set/note_receipt_attached.md}
-  - {name: note_paid_by_card, type: vote, column: note, models: [qwen2.5:1.5b], batch: 20, prompt: ../prompts/set/note_paid_by_card.md}
-  - {name: note_auto_pay, type: vote, column: note, models: [qwen2.5:1.5b], batch: 20, prompt: ../prompts/set/note_auto_pay.md}
-  - {name: note_gift, type: vote, column: note, models: [qwen2.5:1.5b], batch: 20, prompt: ../prompts/set/note_gift.md}
+  - {name: note_blank, type: vote, column: note, models: [qwen2.5:1.5b], batch: 5, prompt: ../prompts/set/note_blank.md}
+  - {name: note_monthly, type: vote, column: note, models: [qwen2.5:1.5b], batch: 5, prompt: ../prompts/set/note_monthly.md}
+  - {name: note_reimbursable, type: vote, column: note, models: [qwen2.5:1.5b], batch: 5, prompt: ../prompts/set/note_reimbursable.md}
+  - {name: note_shared_with_roommate, type: vote, column: note, models: [qwen2.5:1.5b], batch: 5, prompt: ../prompts/set/note_shared_with_roommate.md}
+  - {name: note_receipt_attached, type: vote, column: note, models: [qwen2.5:1.5b], batch: 5, prompt: ../prompts/set/note_receipt_attached.md}
+  - {name: note_paid_by_card, type: vote, column: note, models: [qwen2.5:1.5b], batch: 5, prompt: ../prompts/set/note_paid_by_card.md}
+  - {name: note_auto_pay, type: vote, column: note, models: [qwen2.5:1.5b], batch: 5, prompt: ../prompts/set/note_auto_pay.md}
+  - {name: note_gift, type: vote, column: note, models: [qwen2.5:1.5b], batch: 5, prompt: ../prompts/set/note_gift.md}
 
   # 7. Dedup. Copies share an id and, once cleaned, a category, so a category route puts them in one
   #    request. The model flags EVERY copy (the first answer per id wins); the referee keeps one.
