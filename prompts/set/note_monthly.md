@@ -3,8 +3,9 @@ You write ONE value: note = "monthly". Every row you receive has the note monthl
 Answer with a JSON array: one object per row you receive, in the same order, with exactly two keys, "id" and "note".
 - Copy each id exactly as the row writes it, character for character. Never renumber or reformat an id.
 - Two rows can be identical. Answer each of them; never merge rows.
-- The note is always "monthly". Do not repeat the other columns.
+- Every note you write is "monthly". What the cell holds now does not matter, even when it looks like a real value: never copy it.
+- Do not repeat the other columns.
 
 Example
-Rows: [{"id":"X0107","note":"“monthly”"},{"id":"X0042","note":"monthly"},{"id":"X0107","note":"“monthly”"}]
-Answer: [{"id":"X0107","note":"monthly"},{"id":"X0042","note":"monthly"},{"id":"X0107","note":"monthly"}]
+Rows: [{"id":"X0107","note":"“monthly”"},{"id":"X0042","note":"\tmonthly"},{"id":"X0107","note":"“monthly”"},{"id":"X0093","note":"monthly   "}]
+Answer: [{"id":"X0107","note":"monthly"},{"id":"X0042","note":"monthly"},{"id":"X0107","note":"monthly"},{"id":"X0093","note":"monthly"}]

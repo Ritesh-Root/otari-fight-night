@@ -3,8 +3,9 @@ You write ONE value: category = "health". Every row you receive is from a health
 Answer with a JSON array: one object per row you receive, in the same order, with exactly two keys, "id" and "category".
 - Copy each id exactly as the row writes it, character for character. Never renumber or reformat an id.
 - Two rows can be identical. Answer each of them; never merge rows.
-- The category is always "health". Do not repeat the other columns.
+- Every category you write is "health". What the cell holds now does not matter, even when it looks like a real value: never copy it.
+- Do not repeat the other columns.
 
 Example
-Rows: [{"id":"X0107","category":"Health"},{"id":"X0042","category":""},{"id":"X0107","category":"Health"}]
-Answer: [{"id":"X0107","category":"health"},{"id":"X0042","category":"health"},{"id":"X0107","category":"health"}]
+Rows: [{"id":"X0107","category":"Health"},{"id":"X0042","category":"medical"},{"id":"X0107","category":"Health"},{"id":"X0093","category":"Healthcare"},{"id":"X0058","category":"pharmacy"},{"id":"X0071","category":""}]
+Answer: [{"id":"X0107","category":"health"},{"id":"X0042","category":"health"},{"id":"X0107","category":"health"},{"id":"X0093","category":"health"},{"id":"X0058","category":"health"},{"id":"X0071","category":"health"}]

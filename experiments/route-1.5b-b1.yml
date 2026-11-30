@@ -6,7 +6,7 @@ stages:
     by: id
     to:
       "": drop_junk
-  - {name: drop_junk, type: map, model: qwen2.5:1.5b, batch: 10, prompt: ../prompts/fn_drop_junk.md}
+  - {name: drop_junk, type: map, model: qwen2.5:1.5b, batch: 1, prompt: ../prompts/fn_drop_junk.md}
 
   # 2-3. Open-ended columns stay model work, one column-locked vote each. Amount runs before
   #      category is rewritten, because a swapped row keeps its money value in category.
@@ -404,7 +404,8 @@ stages:
   - {name: note_gift, type: vote, column: note, models: [qwen2.5:1.5b], batch: 5, prompt: ../prompts/set/note_gift.md}
 
   # 7. Dedup. Copies share an id and, once cleaned, a category, so a category route puts them in one
-  #    request. The model flags EVERY copy (the first answer per id wins); the referee keeps one.
+  #    request. The model marks every copy but the last; the referee applies an id's first answer to all
+  #    of its copies, so all are flagged and it keeps one.
   - name: buckets
     type: route
     by: category

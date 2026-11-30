@@ -1,4 +1,4 @@
-name: route-3b-b4
+name: route-3b-dropall
 stages:
   # 1. Junk out first: a route sends empty-id rows to one tiny call that drops them.
   - name: junk
@@ -6,7 +6,7 @@ stages:
     by: id
     to:
       "": drop_junk
-  - {name: drop_junk, type: map, model: qwen2.5:3b, batch: 10, prompt: ../prompts/fn_drop_junk.md}
+  - {name: drop_junk, type: map, model: qwen2.5:3b, batch: 1, prompt: ../prompts/fn_drop_junk.md}
 
   # 2-3. Open-ended columns stay model work, one column-locked vote each. Amount runs before
   #      category is rewritten, because a swapped row keeps its money value in category.
@@ -403,27 +403,7 @@ stages:
   - {name: note_auto_pay, type: vote, column: note, models: [qwen2.5:3b], batch: 5, prompt: ../prompts/set/note_auto_pay.md}
   - {name: note_gift, type: vote, column: note, models: [qwen2.5:3b], batch: 5, prompt: ../prompts/set/note_gift.md}
 
-  # 7. Dedup. Copies share an id and, once cleaned, a category, so a category route puts them in one
-  #    request. The model flags EVERY copy (the first answer per id wins); the referee keeps one.
-  - name: buckets
-    type: route
-    by: category
-    to:
-      groceries: dedup_groceries
-      dining: dedup_dining
-      transport: dedup_transport
-      utilities: dedup_utilities
-      rent: dedup_rent
-      entertainment: dedup_entertainment
-      health: dedup_health
-      office: dedup_office
-      "*": dedup_other
-  - {name: dedup_groceries, type: map, model: qwen2.5:3b, batch: 25, prompt: ../prompts/fn_dedup.md}
-  - {name: dedup_dining, type: map, model: qwen2.5:3b, batch: 25, prompt: ../prompts/fn_dedup.md}
-  - {name: dedup_transport, type: map, model: qwen2.5:3b, batch: 25, prompt: ../prompts/fn_dedup.md}
-  - {name: dedup_utilities, type: map, model: qwen2.5:3b, batch: 25, prompt: ../prompts/fn_dedup.md}
-  - {name: dedup_rent, type: map, model: qwen2.5:3b, batch: 25, prompt: ../prompts/fn_dedup.md}
-  - {name: dedup_entertainment, type: map, model: qwen2.5:3b, batch: 25, prompt: ../prompts/fn_dedup.md}
-  - {name: dedup_health, type: map, model: qwen2.5:3b, batch: 25, prompt: ../prompts/fn_dedup.md}
-  - {name: dedup_office, type: map, model: qwen2.5:3b, batch: 25, prompt: ../prompts/fn_dedup.md}
-  - {name: dedup_other, type: map, model: qwen2.5:3b, batch: 25, prompt: ../prompts/fn_dedup.md}
+  # 7. Dedup as a fixed-value write: every row gets drop: true. The referee's own rule removes a row only
+  #    while another copy of its id remains, keeps exactly one copy of each id (across slices too), and
+  #    refuses the drop for every id that appears once.
+  - {name: dedup, type: map, model: qwen2.5:3b, batch: 5, prompt: ../prompts/fn_dedup_all.md}
